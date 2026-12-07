@@ -1,7 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import "./App.css";
-import { Eye, Pencil, Search, Trash2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getSavedUsers, saveUsers } from "./data/users.js";
 import PostPerson from "./PostPerson.jsx";
@@ -159,10 +158,7 @@ function UserCrud() {
     <main className="page-container">
       <section className="page-intro">
         <span className="eyebrow">Axios and JSONPlaceholder</span>
-        <h1 className="title-with-icon">
-          <Users size={32} aria-hidden="true" />
-          Sample users
-        </h1>
+        <h1>Sample users</h1>
         <p>Read, add, edit, and delete people using a practice API.</p>
       </section>
 
@@ -189,7 +185,6 @@ function UserCrud() {
           <label className="search-field">
             <span className="visually-hidden">Search users</span>
             <span className="search-input-wrap">
-              <Search size={17} aria-hidden="true" />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -225,7 +220,6 @@ function UserCrud() {
                           to={`/users/${user.id}`}
                           state={{ user }}
                         >
-                          <Eye size={15} aria-hidden="true" />
                           Details
                         </Link>
                         <button
@@ -233,7 +227,6 @@ function UserCrud() {
                           type="button"
                           onClick={() => editUser(user)}
                         >
-                          <Pencil size={15} aria-hidden="true" />
                           Edit
                         </button>
                         <button
@@ -241,7 +234,6 @@ function UserCrud() {
                           type="button"
                           onClick={() => deleteUser(user.id)}
                         >
-                          <Trash2 size={15} aria-hidden="true" />
                           Delete
                         </button>
                       </div>

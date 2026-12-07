@@ -1,11 +1,3 @@
-import {
-  ArrowRight,
-  BookOpen,
-  Briefcase,
-  Check,
-  Gauge,
-  Users,
-} from "lucide-react";
 import { Link } from "react-router-dom";
 
 const categories = [
@@ -28,7 +20,6 @@ const trendingTopics = [
 const featureCards = [
   {
     to: "/counter",
-    icon: Gauge,
     title: "Counter practice",
     description:
       "Use state and click events to increment, decrement, and reset a number.",
@@ -36,7 +27,6 @@ const featureCards = [
   },
   {
     to: "/topics",
-    icon: BookOpen,
     title: "React topics",
     description:
       "Review your examples with short definitions and outputs you can interact with.",
@@ -44,7 +34,6 @@ const featureCards = [
   },
   {
     to: "/crm",
-    icon: Briefcase,
     title: "Mini CRM",
     description:
       "Add, search, update, and remove customer records in your browser.",
@@ -52,7 +41,6 @@ const featureCards = [
   },
   {
     to: "/users",
-    icon: Users,
     title: "User API demo",
     description:
       "Practise Axios requests with sample users from JSONPlaceholder.",
@@ -80,13 +68,10 @@ function HomePage() {
           </p>
           <div className="button-row">
             <Link className="button button-primary" to="/topics">
-              <BookOpen size={17} aria-hidden="true" />
-              <span>Explore React topics</span>
-              <ArrowRight size={16} aria-hidden="true" />
+              Explore React topics
             </Link>
             <Link className="button button-light" to="/crm">
-              <Briefcase size={17} aria-hidden="true" />
-              <span>Open Mini CRM</span>
+              Open Mini CRM
             </Link>
           </div>
           <nav className="hero-categories" aria-label="Learning categories">
@@ -120,17 +105,12 @@ function HomePage() {
         </div>
         <div className="feature-grid">
           {featureCards.map((card) => {
-            const Icon = card.icon;
             return (
               <Link className="feature-card" to={card.to} key={card.to}>
-                <span className="card-icon">
-                  <Icon size={21} aria-hidden="true" />
-                </span>
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>
                 <span className="card-link">
                   {card.link}
-                  <ArrowRight size={15} aria-hidden="true" />
                 </span>
               </Link>
             );
@@ -146,7 +126,6 @@ function HomePage() {
         <ul>
           {learningTopics.map((topic) => (
             <li key={topic}>
-              <Check size={16} aria-hidden="true" />
               {topic}
             </li>
           ))}

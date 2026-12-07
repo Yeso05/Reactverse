@@ -2,8 +2,8 @@
 
 ReactVerse is a beginner-friendly React website that brings together small
 learning examples, a counter, a Mini CRM, and a user CRUD page.
-The home page pairs a dark, gradient hero with bright content pages to keep
-the examples and management screens easy to read.
+The home page uses a simple forest-green hero with quiet neutral content
+sections, while shared styles keep the learning and management pages readable.
 
 ## Pages
 
@@ -66,7 +66,6 @@ Clearing browser storage removes the saved list.
 - Vite
 - React Router
 - Axios
-- Lucide React icons
 - Plain CSS
 - JSONPlaceholder demo API
 - Browser `localStorage` for Mini CRM records

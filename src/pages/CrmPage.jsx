@@ -1,16 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  Briefcase,
-  CircleCheck,
-  CircleX,
-  Eye,
-  Pencil,
-  Plus,
-  Search,
-  Save,
-  Trash2,
-} from "lucide-react";
 import { getCustomers, saveCustomers } from "../data/customers.js";
 
 const emptyForm = {
@@ -101,10 +90,7 @@ function CrmPage() {
     <main className="page-container">
       <section className="page-intro">
         <span className="eyebrow">Practice CRUD with local browser storage</span>
-        <h1 className="title-with-icon">
-          <Briefcase size={32} aria-hidden="true" />
-          Mini CRM
-        </h1>
+        <h1>Mini CRM</h1>
         <p>Add, find, update, and manage customer records in one place.</p>
       </section>
 
@@ -168,17 +154,7 @@ function CrmPage() {
           </label>
           <div className="form-buttons">
             <button className="button button-primary" type="submit">
-              {editingId === null ? (
-                <>
-                  <Plus size={17} aria-hidden="true" />
-                  Add customer
-                </>
-              ) : (
-                <>
-                  <Save size={17} aria-hidden="true" />
-                  Save changes
-                </>
-              )}
+              {editingId === null ? "Add customer" : "Save changes"}
             </button>
             {editingId !== null && (
               <button
@@ -203,7 +179,6 @@ function CrmPage() {
           <label className="search-field">
             <span className="visually-hidden">Search customers</span>
             <span className="search-input-wrap">
-              <Search size={17} aria-hidden="true" />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -241,18 +216,12 @@ function CrmPage() {
                             : "status-badge status-inactive"
                         }
                       >
-                        {customer.status === "Active" ? (
-                          <CircleCheck size={14} aria-hidden="true" />
-                        ) : (
-                          <CircleX size={14} aria-hidden="true" />
-                        )}
                         {customer.status}
                       </span>
                     </td>
                     <td data-label="Actions">
                       <div className="table-actions">
                         <Link className="text-button" to={`/crm/${customer.id}`}>
-                          <Eye size={15} aria-hidden="true" />
                           Details
                         </Link>
                         <button
@@ -260,7 +229,6 @@ function CrmPage() {
                           type="button"
                           onClick={() => editCustomer(customer)}
                         >
-                          <Pencil size={15} aria-hidden="true" />
                           Edit
                         </button>
                         <button
@@ -268,7 +236,6 @@ function CrmPage() {
                           type="button"
                           onClick={() => deleteCustomer(customer.id)}
                         >
-                          <Trash2 size={15} aria-hidden="true" />
                           Delete
                         </button>
                       </div>

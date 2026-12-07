@@ -1,4 +1,3 @@
-import { Minus, Plus, RotateCcw } from "lucide-react";
 import { useState } from "react";
 
 function CounterPage() {
@@ -23,7 +22,6 @@ function CounterPage() {
             type="button"
             onClick={() => setCount(count - 1)}
           >
-            <Minus size={17} aria-hidden="true" />
             Decrement
           </button>
           <button
@@ -31,7 +29,6 @@ function CounterPage() {
             type="button"
             onClick={() => setCount(count + 1)}
           >
-            <Plus size={17} aria-hidden="true" />
             Increment
           </button>
           <button
@@ -39,7 +36,6 @@ function CounterPage() {
             type="button"
             onClick={() => setCount(0)}
           >
-            <RotateCcw size={16} aria-hidden="true" />
             Reset
           </button>
         </div>

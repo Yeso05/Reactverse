@@ -1,4 +1,3 @@
-import { ArrowLeft, Globe, Mail, MapPin, Phone, UserRound } from "lucide-react";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -63,7 +62,6 @@ function UserDetailsPage() {
   return (
     <main className="page-container narrow-page">
       <Link className="back-link" to="/users">
-        <ArrowLeft size={16} aria-hidden="true" />
         Back to Users
       </Link>
       {loading && !localUser ? (
@@ -73,28 +71,25 @@ function UserDetailsPage() {
       ) : displayedUser ? (
         <section className="panel details-card">
           <span className="eyebrow">User details</span>
-          <h1 className="title-with-icon">
-            <UserRound size={29} aria-hidden="true" />
-            {displayedUser.name}
-          </h1>
+          <h1>{displayedUser.name}</h1>
           <p className="detail-row">
-            <strong><UserRound size={16} aria-hidden="true" />Username</strong>
+            <strong>Username</strong>
             <span>{displayedUser.username || "Added in this session"}</span>
           </p>
           <p className="detail-row">
-            <strong><Mail size={16} aria-hidden="true" />Email</strong>
+            <strong>Email</strong>
             <span>{displayedUser.email}</span>
           </p>
           <p className="detail-row">
-            <strong><Phone size={16} aria-hidden="true" />Phone</strong>
+            <strong>Phone</strong>
             <span>{displayedUser.phone || "Not provided"}</span>
           </p>
           <p className="detail-row">
-            <strong><Globe size={16} aria-hidden="true" />Website</strong>
+            <strong>Website</strong>
             <span>{displayedUser.website || "Not provided"}</span>
           </p>
           <p className="detail-row">
-            <strong><MapPin size={16} aria-hidden="true" />Address</strong>
+            <strong>Address</strong>
             <span>
               {displayedUser.address
                 ? `${displayedUser.address.street}, ${displayedUser.address.city}`

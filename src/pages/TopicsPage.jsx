@@ -1,20 +1,4 @@
 import axios from "axios";
-import {
-  BookOpen,
-  Boxes,
-  Cloud,
-  Clock,
-  Database,
-  FileCode,
-  Focus,
-  GitBranch,
-  List,
-  MousePointer,
-  Pencil,
-  Play,
-  Plus,
-  UserRound,
-} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ConditionalOperator from "../ConditionalOperator.jsx";
@@ -34,16 +18,12 @@ function TopicCard({
   why,
   explanation,
   output,
-  icon: Icon = BookOpen,
   children,
 }) {
   return (
     <article className="topic-card" id={id}>
       <div className="topic-copy">
         <div className="topic-title">
-          <span className="topic-icon">
-            <Icon size={20} aria-hidden="true" />
-          </span>
           <h2>{title}</h2>
         </div>
         <p><strong>Definition:</strong> {definition}</p>
@@ -52,10 +32,7 @@ function TopicCard({
         <p className="topic-output"><strong>Expected output:</strong> {output}</p>
       </div>
       <div className="topic-example">
-        <span className="example-label">
-          <Play size={13} aria-hidden="true" />
-          Try it
-        </span>
+        <span className="example-label">Interactive example</span>
         {children}
       </div>
     </article>
@@ -157,7 +134,6 @@ function TopicsPage() {
         <TopicCard
           id="components"
           title="Components"
-          icon={Boxes}
           definition="A component is a reusable piece of a React page."
           why="Components help us split a page into smaller, easier-to-understand parts."
           explanation="Greeting and Message are separate components imported into this page."
@@ -170,7 +146,6 @@ function TopicsPage() {
         <TopicCard
           id="props"
           title="Props"
-          icon={UserRound}
           definition="Props are values passed from a parent component to a child component."
           why="Props let us reuse the same child component with different information."
           explanation="Student 1 renders Student 2 and passes a name, age, and course."
@@ -182,7 +157,6 @@ function TopicsPage() {
         <TopicCard
           id="use-state"
           title="useState"
-          icon={Plus}
           definition="useState remembers information while a component is on the screen."
           why="We use it when a value can change and the page should update."
           explanation="Click Add one to update the count."
@@ -193,7 +167,6 @@ function TopicsPage() {
 
         <TopicCard
           title="onClick"
-          icon={MousePointer}
           definition="onClick runs a function when a user clicks an element."
           why="It lets buttons respond to what the user does."
           explanation="The button changes the message when it is clicked."
@@ -205,7 +178,6 @@ function TopicsPage() {
         <TopicCard
           id="forms"
           title="onChange"
-          icon={Pencil}
           definition="onChange runs when the value in an input changes."
           why="It helps React keep track of what someone types."
           explanation="Type in the input and watch the value update."
@@ -216,7 +188,6 @@ function TopicsPage() {
 
         <TopicCard
           title="map()"
-          icon={List}
           definition="map() creates an item for every value in an array."
           why="It is a simple way to display a list of data."
           explanation="This example loops through an array of fruits."
@@ -227,7 +198,6 @@ function TopicsPage() {
 
         <TopicCard
           title="Conditional rendering"
-          icon={GitBranch}
           definition="Conditional rendering shows different content based on a value."
           why="It lets a page react to a choice or current state."
           explanation="Click the button to switch between two names."
@@ -238,7 +208,6 @@ function TopicsPage() {
 
         <TopicCard
           title="useRef"
-          icon={Focus}
           definition="useRef can keep a reference to an element on the page."
           why="It is useful when we need to focus or access an input directly."
           explanation="Click Focus input to move the cursor into the text box."
@@ -250,7 +219,6 @@ function TopicsPage() {
         <TopicCard
           id="use-effect"
           title="useEffect"
-          icon={Clock}
           definition="useEffect runs code after React displays a component."
           why="It is useful for timers, loading data, and other outside actions."
           explanation="This example starts a clock when it appears and stops it when it leaves."
@@ -261,7 +229,6 @@ function TopicsPage() {
 
         <TopicCard
           title="Import and export"
-          icon={FileCode}
           definition="export makes code available to another file; import brings it in."
           why="It lets us keep components in separate, reusable files."
           explanation="This page imports and displays the existing Message component."
@@ -273,7 +240,6 @@ function TopicsPage() {
         <TopicCard
           id="axios"
           title="Axios and useEffect"
-          icon={Cloud}
           definition="Axios sends HTTP requests; useEffect can load data when a page opens."
           why="Together they let a React page get information from an API."
           explanation="This example requests one sample user from JSONPlaceholder."
@@ -285,7 +251,6 @@ function TopicsPage() {
         <TopicCard
           id="crud"
           title="CRUD operations"
-          icon={Database}
           definition="CRUD means Create, Read, Update, and Delete."
           why="These are the common actions used to manage records."
           explanation="Try the customer manager or the sample user page."

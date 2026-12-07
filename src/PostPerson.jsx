@@ -1,5 +1,4 @@
 import axios from "axios";
-import { Save, UserPlus } from "lucide-react";
 import { useState } from "react";
 
 const usersUrl = "https://jsonplaceholder.typicode.com/users";
@@ -66,10 +65,7 @@ function PostPerson({
   return (
     <section className="panel person-form-panel">
       <p className="eyebrow">Manage sample users</p>
-      <h2 className="title-with-icon">
-        <UserPlus size={22} aria-hidden="true" />
-        {editingId === null ? "Add a person" : "Edit person"}
-      </h2>
+      <h2>{editingId === null ? "Add a person" : "Edit person"}</h2>
       <form onSubmit={handleSubmit}>
         <p>
           <label htmlFor="new-person-name">Name: </label>
@@ -102,9 +98,6 @@ function PostPerson({
             : editingId === null
               ? "Add person"
               : "Save changes"}
-          {!isPosting && editingId !== null && (
-            <Save size={16} aria-hidden="true" />
-          )}
         </button>
         {editingId !== null && (
           <button
